@@ -1,0 +1,108 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-jukyu
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.jukyusupplydemand.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-jukyu")
+  (:iri-base "https://itonami.cloud/ns/jukyu-supply-demand#")
+
+  (class :jukyu-supply-demand/SupplyDemandSignal
+    (:extends [:kotoba/Resource])
+    (:implements [:jukyu-supply-demand/DomainGovernedArtifact])
+    (:primary-key :jukyu-supply-demand/signalId)
+    (:required [:jukyu-supply-demand/signalId :jukyu-supply-demand/sourceActorId :jukyu-supply-demand/commodityCode :jukyu-supply-demand/volumeUnits :jukyu-supply-demand/direction :jukyu-supply-demand/ingestedAt :jukyu-supply-demand/isNormalized :jukyu-supply-demand/runId])
+    (:invariant "A signal must have a valid sourceActorId and direction before it can be marked as normalized.")
+    (:meaning "Normalized input artifact from domain actors"))
+
+  (class :jukyu-supply-demand/CompanyExposure
+    (:extends [:kotoba/Resource])
+    (:implements [:jukyu-supply-demand/DomainGovernedArtifact])
+    (:primary-key :jukyu-supply-demand/exposureId)
+    (:required [:jukyu-supply-demand/exposureId :jukyu-supply-demand/companyName :jukyu-supply-demand/exposureRank :jukyu-supply-demand/stressScore :jukyu-supply-demand/sectorCode :jukyu-supply-demand/lastEvaluatedAt :jukyu-supply-demand/signalId :jukyu-supply-demand/runId :jukyu-supply-demand/snapshotId])
+    (:invariant "exposureRank must be a positive integer and stressScore must be non-negative.")
+    (:meaning "Ranked output artifact representing company-level risk"))
+
+  (class :jukyu-supply-demand/StressPropagationRun
+    (:extends [:kotoba/Resource])
+    (:implements [:jukyu-supply-demand/DomainGovernedArtifact])
+    (:primary-key :jukyu-supply-demand/runId)
+    (:required [:jukyu-supply-demand/runId :jukyu-supply-demand/startedAt :jukyu-supply-demand/completedAt :jukyu-supply-demand/maxIterations :jukyu-supply-demand/iterationsExecuted :jukyu-supply-demand/status])
+    (:invariant "iterationsExecuted must never exceed maxIterations, and status transitions are monotonic (pending → running → completed|failed).")
+    (:meaning "Computation lifecycle artifact for Pregel execution"))
+
+  (class :jukyu-supply-demand/EquilibriumSnapshot
+    (:extends [:kotoba/Resource])
+    (:implements [:jukyu-supply-demand/DomainGovernedArtifact])
+    (:primary-key :jukyu-supply-demand/snapshotId)
+    (:required [:jukyu-supply-demand/snapshotId :jukyu-supply-demand/capturedAt :jukyu-supply-demand/globalBalanceScore :jukyu-supply-demand/imbalancedNodeCount :jukyu-supply-demand/dominantCommodity])
+    (:invariant "globalBalanceScore must be in [-1.0, 1.0] and imbalancedNodeCount must be non-negative.")
+    (:meaning "Temporal aggregate artifact for network balance state"))
+
+  (class :jukyu-supply-demand/OutboxSignal
+    (:extends [:kotoba/Resource])
+    (:implements [:jukyu-supply-demand/DomainGovernedArtifact])
+    (:primary-key :jukyu-supply-demand/outboxSignalId)
+    (:required [:jukyu-supply-demand/outboxSignalId :jukyu-supply-demand/targetCompany :jukyu-supply-demand/signalType :jukyu-supply-demand/payloadSizeBytes :jukyu-supply-demand/dispatchedAt :jukyu-supply-demand/isDelivered :jukyu-supply-demand/exposureId])
+    (:invariant "isDelivered can only transition from false to true, never back to false.")
+    (:meaning "Downstream notification artifact for target-company delivery"))
+
+  (relation :jukyu-supply-demand/signalOriginatesFromActor
+    (:from :jukyu-supply-demand/SupplyDemandSignal)
+    (:to :jukyu-supply-demand/CompanyExposure)
+    (:foreign-key :jukyu-supply-demand/signalId))
+
+  (relation :jukyu-supply-demand/runProducesExposure
+    (:from :jukyu-supply-demand/StressPropagationRun)
+    (:to :jukyu-supply-demand/CompanyExposure)
+    (:foreign-key :jukyu-supply-demand/runId))
+
+  (relation :jukyu-supply-demand/runConsumesSignals
+    (:from :jukyu-supply-demand/StressPropagationRun)
+    (:to :jukyu-supply-demand/SupplyDemandSignal)
+    (:foreign-key :jukyu-supply-demand/runId))
+
+  (relation :jukyu-supply-demand/snapshotReflectsExposure
+    (:from :jukyu-supply-demand/EquilibriumSnapshot)
+    (:to :jukyu-supply-demand/CompanyExposure)
+    (:foreign-key :jukyu-supply-demand/snapshotId))
+
+  (relation :jukyu-supply-demand/exposureTriggersOutbox
+    (:from :jukyu-supply-demand/CompanyExposure)
+    (:to :jukyu-supply-demand/OutboxSignal)
+    (:foreign-key :jukyu-supply-demand/exposureId))
+
+  (action :jukyu-supply-demand/upsert-signal
+    (:target :jukyu-supply-demand/SupplyDemandSignal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Ingest or update a normalized supply/demand signal from a domain actor into the system."))
+
+  (action :jukyu-supply-demand/run-stress-propagation
+    (:target :jukyu-supply-demand/StressPropagationRun)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiate a bounded Pregel stress propagation run over the current supply chain graph."))
+
+  (action :jukyu-supply-demand/rank-company-exposure
+    (:target :jukyu-supply-demand/CompanyExposure)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Recompute and rank company exposure scores based on the latest propagation results."))
+
+  (action :jukyu-supply-demand/capture-equilibrium-snapshot
+    (:target :jukyu-supply-demand/EquilibriumSnapshot)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a point-in-time equilibrium snapshot of the global supply-demand network."))
+
+  (action :jukyu-supply-demand/dispatch-outbox-signal
+    (:target :jukyu-supply-demand/OutboxSignal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Write a target-company notification signal to the outbox for downstream delivery."))
+
+)
