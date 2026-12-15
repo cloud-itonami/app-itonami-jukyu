@@ -1,0 +1,82 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-jukyu-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiJukyu",
+  "ontologySha256": "068488790f209d6861c82764874f74460334bf2bb7f05cecd86bc7abe540a999",
+  "ontologyMetadataSha256": "1d81b60205902e8667fb98a89c7faf64ca0ac73b024fb1e134a80449369f7f2d",
+  "sdkTreeSha256": "df6b28392bf7118cf33dffca728aaabbc605daead4b50006381074884f6dfaec",
+  "fileCount": 18,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "2398a886edee440bac7b5f5ee193bf7c95748f3bfe97ce37e6799f54cd5615f1"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "070079b9e604c0b96159e05be711a046960ac665fe2cb7ad067e3d8aabbd1e96"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "9e3884443ba400a865df6e7d9edca7eb4afaab1a501d93897d901ea1ae6c2549"
+    },
+    {
+      "path": "sdk/ontology/actions/captureEquilibriumSnapshot.ts",
+      "sha256": "925777f3c3d1041b62c5f8c82211344c8c62baaaf1cd69963b96187cbee47c99"
+    },
+    {
+      "path": "sdk/ontology/actions/dispatchOutboxSignal.ts",
+      "sha256": "384c7738323bb4a896abceefd8bae66623b8cf37eb240193a544e4bc072c495d"
+    },
+    {
+      "path": "sdk/ontology/actions/rankCompanyExposure.ts",
+      "sha256": "1e89899141c58920ae61fa8605e9b706ac00b6f1bbabe182707cb1e3760cd389"
+    },
+    {
+      "path": "sdk/ontology/actions/runStressPropagation.ts",
+      "sha256": "a2ef2d2c257246bc55bdc1325035dbca753d723854a35032ab18ee1ad55cfc35"
+    },
+    {
+      "path": "sdk/ontology/actions/upsertSignal.ts",
+      "sha256": "2f01f8fb7e0681b75aab67e4d86e1259a837d7bce3923efdc41e7f1e1def175c"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "b7959dffafd4cdb99814aafdfe64a88015543acab30a9b4855fbee7986f6b0c7"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "57764f080a0f6af093e5ebebdba5511e3254753eed7d6e2897b21f888090cf89"
+    },
+    {
+      "path": "sdk/ontology/objects/CompanyExposure.ts",
+      "sha256": "3127b91549466949eba5a7bd405ebc59f8860e2b6b002a415920e9e4576e2e10"
+    },
+    {
+      "path": "sdk/ontology/objects/EquilibriumSnapshot.ts",
+      "sha256": "58fc82faf96372717ba24b0cc42f2c75466bcdabe6476976e5d8279c71b0b209"
+    },
+    {
+      "path": "sdk/ontology/objects/OutboxSignal.ts",
+      "sha256": "481a6371959191b1fdc4ffe6abf3a3f39a1bb95360a2d285845a4cb805d240c9"
+    },
+    {
+      "path": "sdk/ontology/objects/StressPropagationRun.ts",
+      "sha256": "cb66d0374a7f96b630ee03f7900bb7ed4768bd2e0b0b2efafe650db27eb31ac9"
+    },
+    {
+      "path": "sdk/ontology/objects/SupplyDemandSignal.ts",
+      "sha256": "17d59211ea3a23016fcc26aa6246a4b720a80ae43a4eae379db25cc0fe24dcf9"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
