@@ -1,0 +1,48 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-jukyu
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.jukyusupplydemand.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-jukyu")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 6)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 6745)
+    (:md/sha256 "fe8ff9f6bb9bbd8505c4b13f46dd42d5b4ed0a76464c1bdcec665448ecf6213e"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "JUKYU_DESIGN.md")
+    (:md/role :doc)
+    (:md/bytes 9958)
+    (:md/sha256 "2d41024f71499c1f2996c0af2965e1dc82c5dd80f120fc675c862ee307285b99"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 11492)
+    (:md/sha256 "0c312b4a8d53fd3d61673fcf8d3fa741c3adbd00249a67fa446038992bf514bc"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "docs/operator-quickstart.md")
+    (:md/role :doc)
+    (:md/bytes 13919)
+    (:md/sha256 "5dcbf4c049c1adc359b36e7976b6f92a0f833b2d5b87559f22d06a4a7f856aad"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "lg-clj/AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 3074)
+    (:md/sha256 "c37dae02fcfc55de887b6fb2fc316b7edbb1c3edc125de6736456f3618b33b3d"))
+
+  (instance :gov/DocumentationArtifact :md/doc-6
+    (:md/path "lg/AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 7071)
+    (:md/sha256 "88c86ea063257bd2ea78bf40a7e9be9cac103f09a1a05487721d55fb3074039e"))
+
+)

@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace runStressPropagation {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     completedAt: {
       displayName: 'CompletedAt';
       multiplicity: false;
@@ -29,6 +35,12 @@ export namespace runStressPropagation {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -41,23 +53,29 @@ export namespace runStressPropagation {
       nullable: false;
       type: 'string';
     };
-    iterationsExecuted: {
-      displayName: 'IterationsExecuted';
+    maxPropagationDepth: {
+      displayName: 'MaxPropagationDepth';
       multiplicity: false;
       nullable: true;
       type: 'integer';
     };
-    maxIterations: {
-      displayName: 'MaxIterations';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    shockCount: {
+      displayName: 'ShockCount';
       multiplicity: false;
       nullable: false;
       type: 'integer';
-    };
-    runId: {
-      displayName: 'RunId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     startedAt: {
       displayName: 'StartedAt';
@@ -86,24 +104,30 @@ export namespace runStressPropagation {
   };
 
   /**
-   * Initiate a bounded Pregel stress propagation run over the current supply chain graph.
+   * Initiate a bounded Pregel stress propagation run over the supply chain graph.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly completedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly iterationsExecuted?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly maxPropagationDepth?: ActionParam.PrimitiveType<'integer'> | null;
 
-    readonly maxIterations: ActionParam.PrimitiveType<'integer'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly runId: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly shockCount: ActionParam.PrimitiveType<'integer'>;
 
     readonly startedAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -117,7 +141,7 @@ export namespace runStressPropagation {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Initiate a bounded Pregel stress propagation run over the current supply chain graph.
+     * Initiate a bounded Pregel stress propagation run over the supply chain graph.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: runStressPropagation.Params,
@@ -132,20 +156,23 @@ export namespace runStressPropagation {
 }
 
 /**
- * Initiate a bounded Pregel stress propagation run over the current supply chain graph.
+ * Initiate a bounded Pregel stress propagation run over the supply chain graph.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} completedAt
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"integer">} [iterationsExecuted]
- * @param {ActionParam.PrimitiveType<"integer">} maxIterations
- * @param {ActionParam.PrimitiveType<"string">} runId
+ * @param {ActionParam.PrimitiveType<"integer">} [maxPropagationDepth]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} shockCount
  * @param {ActionParam.PrimitiveType<"timestamp">} startedAt
  * @param {ActionParam.PrimitiveType<"string">} [status]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
@@ -154,7 +181,7 @@ export namespace runStressPropagation {
 export interface runStressPropagation extends ActionDefinition<runStressPropagation.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'runStressPropagation';
-    description: 'Initiate a bounded Pregel stress propagation run over the current supply chain graph.';
+    description: 'Initiate a bounded Pregel stress propagation run over the supply chain graph.';
     displayName: 'Run Stress Propagation';
     modifiedEntities: {
       StressPropagationRun: {
