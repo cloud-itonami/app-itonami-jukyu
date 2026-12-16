@@ -11,11 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace captureEquilibriumSnapshot {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    capturedAt: {
-      displayName: 'CapturedAt';
+    balanceRatio: {
+      displayName: 'BalanceRatio';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'double';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    converged: {
+      displayName: 'Converged';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -23,17 +35,17 @@ export namespace captureEquilibriumSnapshot {
       nullable: false;
       type: 'timestamp';
     };
-    dominantCommodity: {
-      displayName: 'DominantCommodity';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -41,29 +53,41 @@ export namespace captureEquilibriumSnapshot {
       nullable: false;
       type: 'string';
     };
-    globalBalanceScore: {
-      displayName: 'GlobalBalanceScore';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    imbalancedNodeCount: {
-      displayName: 'ImbalancedNodeCount';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    pregelIterations: {
+      displayName: 'PregelIterations';
+      multiplicity: false;
+      nullable: true;
       type: 'integer';
     };
-    snapshotId: {
-      displayName: 'SnapshotId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    snapshotTimestamp: {
+      displayName: 'SnapshotTimestamp';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'timestamp';
+    };
+    stressLevel: {
+      displayName: 'StressLevel';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,26 +104,34 @@ export namespace captureEquilibriumSnapshot {
   };
 
   /**
-   * Record a point-in-time equilibrium snapshot of the global supply-demand network.
+   * Record a point-in-time equilibrium state computed by the Pregel graph engine.
    */
   export interface Params {
-    readonly capturedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly balanceRatio: ActionParam.PrimitiveType<'double'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly converged?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly dominantCommodity?: ActionParam.PrimitiveType<'string'> | null;
-
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly globalBalanceScore: ActionParam.PrimitiveType<'double'>;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly imbalancedNodeCount: ActionParam.PrimitiveType<'integer'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly snapshotId: ActionParam.PrimitiveType<'string'>;
+    readonly pregelIterations?: ActionParam.PrimitiveType<'integer'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly snapshotTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly stressLevel: ActionParam.PrimitiveType<'double'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace captureEquilibriumSnapshot {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Record a point-in-time equilibrium snapshot of the global supply-demand network.
+     * Record a point-in-time equilibrium state computed by the Pregel graph engine.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: captureEquilibriumSnapshot.Params,
@@ -124,28 +156,32 @@ export namespace captureEquilibriumSnapshot {
 }
 
 /**
- * Record a point-in-time equilibrium snapshot of the global supply-demand network.
+ * Record a point-in-time equilibrium state computed by the Pregel graph engine.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} capturedAt
+ * @param {ActionParam.PrimitiveType<"double">} balanceRatio
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"boolean">} [converged]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} [dominantCommodity]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"double">} globalBalanceScore
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"integer">} imbalancedNodeCount
- * @param {ActionParam.PrimitiveType<"string">} snapshotId
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"integer">} [pregelIterations]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} snapshotTimestamp
+ * @param {ActionParam.PrimitiveType<"double">} stressLevel
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface captureEquilibriumSnapshot extends ActionDefinition<captureEquilibriumSnapshot.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'captureEquilibriumSnapshot';
-    description: 'Record a point-in-time equilibrium snapshot of the global supply-demand network.';
+    description: 'Record a point-in-time equilibrium state computed by the Pregel graph engine.';
     displayName: 'Capture Equilibrium Snapshot';
     modifiedEntities: {
       EquilibriumSnapshot: {

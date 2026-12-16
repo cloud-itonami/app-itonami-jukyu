@@ -2,7 +2,7 @@
   "actionTypes": {
     "capture-equilibrium-snapshot": {
       "apiName": "capture-equilibrium-snapshot",
-      "description": "Record a point-in-time equilibrium snapshot of the global supply-demand network.",
+      "description": "Record a point-in-time equilibrium state computed by the Pregel graph engine.",
       "displayName": "Capture Equilibrium Snapshot",
       "operations": [
         {
@@ -11,13 +11,31 @@
         }
       ],
       "parameters": {
-        "capturedAt": {
+        "balanceRatio": {
           "dataType": {
-            "type": "timestamp"
+            "type": "double"
           },
           "description": "",
-          "displayName": "CapturedAt",
+          "displayName": "BalanceRatio",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "converged": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "Converged",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -29,21 +47,21 @@
           "required": true,
           "typeClasses": []
         },
-        "dominantCommodity": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DominantCommodity",
-          "required": false,
-          "typeClasses": []
-        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -73,15 +91,6 @@
               }
             }
           }
-        },
-        "globalBalanceScore": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "GlobalBalanceScore",
-          "required": true,
-          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -118,21 +127,48 @@
             }
           }
         },
-        "imbalancedNodeCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "ImbalancedNodeCount",
-          "required": true,
-          "typeClasses": []
-        },
-        "snapshotId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SnapshotId",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "pregelIterations": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "PregelIterations",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "snapshotTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "SnapshotTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
+        "stressLevel": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "StressLevel",
           "required": true,
           "typeClasses": []
         },
@@ -160,7 +196,7 @@
     },
     "dispatch-outbox-signal": {
       "apiName": "dispatch-outbox-signal",
-      "description": "Write a target-company notification signal to the outbox for downstream delivery.",
+      "description": "Write a target-company signal to the outbox for downstream dispatch to domain actors.",
       "displayName": "Dispatch Outbox Signal",
       "operations": [
         {
@@ -169,6 +205,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -184,7 +229,7 @@
           },
           "description": "",
           "displayName": "DispatchedAt",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -193,6 +238,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -222,15 +276,6 @@
               }
             }
           }
-        },
-        "exposureId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExposureId",
-          "required": false,
-          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -267,48 +312,48 @@
             }
           }
         },
-        "isDelivered": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsDelivered",
-          "required": false,
-          "typeClasses": []
-        },
-        "outboxSignalId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "OutboxSignalId",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "payloadDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PayloadDigest",
           "required": true,
           "typeClasses": []
         },
-        "payloadSizeBytes": {
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "retryCount": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "PayloadSizeBytes",
-          "required": true,
+          "displayName": "RetryCount",
+          "required": false,
           "typeClasses": []
         },
-        "signalType": {
+        "targetActorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SignalType",
-          "required": true,
-          "typeClasses": []
-        },
-        "targetCompany": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "TargetCompany",
+          "displayName": "TargetActorId",
           "required": true,
           "typeClasses": []
         },
@@ -336,7 +381,7 @@
     },
     "rank-company-exposure": {
       "apiName": "rank-company-exposure",
-      "description": "Recompute and rank company exposure scores based on the latest propagation results.",
+      "description": "Compute and persist the ranked exposure profile for companies from propagation results.",
       "displayName": "Rank Company Exposure",
       "operations": [
         {
@@ -345,6 +390,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "companyName": {
           "dataType": {
             "type": "string"
@@ -372,6 +426,15 @@
           "required": true,
           "typeClasses": []
         },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
         "executionMode": {
           "dataType": {
             "type": "string"
@@ -399,21 +462,21 @@
             }
           }
         },
-        "exposureId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExposureId",
-          "required": true,
-          "typeClasses": []
-        },
         "exposureRank": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
           "displayName": "ExposureRank",
+          "required": true,
+          "typeClasses": []
+        },
+        "exposureScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "ExposureScore",
           "required": true,
           "typeClasses": []
         },
@@ -452,58 +515,40 @@
             }
           }
         },
-        "lastEvaluatedAt": {
+        "isCritical": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsCritical",
+          "required": false,
+          "typeClasses": []
+        },
+        "lastRankedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastEvaluatedAt",
+          "displayName": "LastRankedAt",
           "required": false,
           "typeClasses": []
         },
-        "runId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RunId",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "sectorCode": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SectorCode",
+          "displayName": "RepositoryAnchorId",
           "required": false,
-          "typeClasses": []
-        },
-        "signalId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SignalId",
-          "required": false,
-          "typeClasses": []
-        },
-        "snapshotId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SnapshotId",
-          "required": false,
-          "typeClasses": []
-        },
-        "stressScore": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "StressScore",
-          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -530,7 +575,7 @@
     },
     "run-stress-propagation": {
       "apiName": "run-stress-propagation",
-      "description": "Initiate a bounded Pregel stress propagation run over the current supply chain graph.",
+      "description": "Initiate a bounded Pregel stress propagation run over the supply chain graph.",
       "displayName": "Run Stress Propagation",
       "operations": [
         {
@@ -539,6 +584,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "completedAt": {
           "dataType": {
             "type": "timestamp"
@@ -566,6 +620,15 @@
           "required": true,
           "typeClasses": []
         },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
         "executionMode": {
           "dataType": {
             "type": "string"
@@ -628,30 +691,39 @@
             }
           }
         },
-        "iterationsExecuted": {
+        "maxPropagationDepth": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "IterationsExecuted",
+          "displayName": "MaxPropagationDepth",
           "required": false,
           "typeClasses": []
         },
-        "maxIterations": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "MaxIterations",
-          "required": true,
-          "typeClasses": []
-        },
-        "runId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RunId",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "shockCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ShockCount",
           "required": true,
           "typeClasses": []
         },
@@ -697,7 +769,7 @@
     },
     "upsert-signal": {
       "apiName": "upsert-signal",
-      "description": "Ingest or update a normalized supply/demand signal from a domain actor into the system.",
+      "description": "Create or update a normalized supply-demand signal ingested from a domain actor.",
       "displayName": "Upsert Supply-Demand Signal",
       "operations": [
         {
@@ -706,13 +778,13 @@
         }
       ],
       "parameters": {
-        "commodityCode": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CommodityCode",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -724,21 +796,21 @@
           "required": true,
           "typeClasses": []
         },
-        "direction": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Direction",
-          "required": false,
-          "typeClasses": []
-        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -813,30 +885,39 @@
           "required": false,
           "typeClasses": []
         },
-        "isNormalized": {
+        "normalized": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsNormalized",
+          "displayName": "Normalized",
           "required": false,
           "typeClasses": []
         },
-        "runId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RunId",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "signalId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SignalId",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "signalType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SignalType",
           "required": true,
           "typeClasses": []
         },
@@ -867,12 +948,12 @@
           "required": true,
           "typeClasses": []
         },
-        "volumeUnits": {
+        "volume": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "VolumeUnits",
+          "displayName": "Volume",
           "required": true,
           "typeClasses": []
         }
@@ -883,117 +964,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-jukyu under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "CompanyExposure": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1002,30 +1075,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "originatingExposure",
+          "apiName": "sourceRun",
           "cardinality": "ONE",
-          "displayName": "originatingExposure",
-          "foreignKeyPropertyApiName": "signalId",
-          "linkTypeRid": "ri.SupplyDemandSignal.signal-originates-from-actor.CompanyExposure",
-          "objectTypeApiName": "SupplyDemandSignal",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "producingRun",
-          "cardinality": "ONE",
-          "displayName": "producingRun",
-          "foreignKeyPropertyApiName": "runId",
-          "linkTypeRid": "ri.StressPropagationRun.run-produces-exposure.CompanyExposure",
+          "displayName": "sourceRun",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.StressPropagationRun.propagation-yields-exposure.CompanyExposure",
           "objectTypeApiName": "StressPropagationRun",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "reflectedSnapshot",
-          "cardinality": "ONE",
-          "displayName": "reflectedSnapshot",
-          "foreignKeyPropertyApiName": "snapshotId",
-          "linkTypeRid": "ri.EquilibriumSnapshot.snapshot-reflects-exposure.CompanyExposure",
-          "objectTypeApiName": "EquilibriumSnapshot",
           "status": "ACTIVE"
         },
         {
@@ -1041,16 +1096,28 @@
         "aliases": [],
         "apiName": "CompanyExposure",
         "datasources": [],
-        "description": "A ranked exposure assessment for a company within the supply chain, derived from stress propagation results.",
-        "displayName": "Company Exposure Record",
+        "description": "Ranked exposure profile for a company derived from stress propagation results across the supply chain.",
+        "displayName": "Company Exposure",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "exposureId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CompanyExposure.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "companyName": {
             "dataType": {
               "type": "string"
@@ -1087,24 +1154,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "executionMode": {
+          "entityId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ExecutionMode",
-            "rid": "ri.CompanyExposure.executionMode",
+            "displayName": "EntityId",
+            "rid": "ri.CompanyExposure.entityId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "exposureId": {
+          "executionMode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ExposureId",
-            "rid": "ri.CompanyExposure.exposureId",
+            "displayName": "ExecutionMode",
+            "rid": "ri.CompanyExposure.executionMode",
             "status": {
               "type": "active"
             },
@@ -1123,6 +1190,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "exposureScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ExposureScore",
+            "rid": "ri.CompanyExposure.exposureScore",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1135,72 +1214,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastEvaluatedAt": {
+          "isCritical": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsCritical",
+            "rid": "ri.CompanyExposure.isCritical",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lastRankedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastEvaluatedAt",
-            "rid": "ri.CompanyExposure.lastEvaluatedAt",
+            "displayName": "LastRankedAt",
+            "rid": "ri.CompanyExposure.lastRankedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "runId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RunId",
-            "rid": "ri.CompanyExposure.runId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CompanyExposure.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sectorCode": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SectorCode",
-            "rid": "ri.CompanyExposure.sectorCode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "signalId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "SignalId",
-            "rid": "ri.CompanyExposure.signalId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "snapshotId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "SnapshotId",
-            "rid": "ri.CompanyExposure.snapshotId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "stressScore": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "StressScore",
-            "rid": "ri.CompanyExposure.stressScore",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CompanyExposure.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1234,14 +1289,14 @@
         },
         "rid": "ri.CompanyExposure",
         "status": "ACTIVE",
-        "titleProperty": "exposureId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "EquilibriumSnapshot": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1250,11 +1305,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "exposureRecords",
+          "apiName": "sourceSignals",
+          "cardinality": "ONE",
+          "displayName": "sourceSignals",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.SupplyDemandSignal.signal-feeds-snapshot.EquilibriumSnapshot",
+          "objectTypeApiName": "SupplyDemandSignal",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "propagationRuns",
           "cardinality": "MANY",
-          "displayName": "exposureRecords",
-          "linkTypeRid": "ri.EquilibriumSnapshot.snapshot-reflects-exposure.CompanyExposure",
-          "objectTypeApiName": "CompanyExposure",
+          "displayName": "propagationRuns",
+          "linkTypeRid": "ri.EquilibriumSnapshot.snapshot-drives-propagation.StressPropagationRun",
+          "objectTypeApiName": "StressPropagationRun",
           "status": "ACTIVE"
         }
       ],
@@ -1262,7 +1326,7 @@
         "aliases": [],
         "apiName": "EquilibriumSnapshot",
         "datasources": [],
-        "description": "A point-in-time snapshot of supply-demand equilibrium across the global network.",
+        "description": "Point-in-time capture of the supply-demand equilibrium state computed by the Pregel graph engine.",
         "displayName": "Equilibrium Snapshot",
         "icon": {
           "color": "#2D72D2",
@@ -1270,14 +1334,38 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "snapshotId",
+        "primaryKey": "entityId",
         "properties": {
-          "capturedAt": {
+          "balanceRatio": {
             "dataType": {
-              "type": "timestamp"
+              "type": "double"
             },
-            "displayName": "CapturedAt",
-            "rid": "ri.EquilibriumSnapshot.capturedAt",
+            "displayName": "BalanceRatio",
+            "rid": "ri.EquilibriumSnapshot.balanceRatio",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.EquilibriumSnapshot.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "converged": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "Converged",
+            "rid": "ri.EquilibriumSnapshot.converged",
             "status": {
               "type": "active"
             },
@@ -1296,24 +1384,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "dominantCommodity": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DominantCommodity",
-            "rid": "ri.EquilibriumSnapshot.dominantCommodity",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
             "rid": "ri.EquilibriumSnapshot.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.EquilibriumSnapshot.entityId",
             "status": {
               "type": "active"
             },
@@ -1332,18 +1420,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "globalBalanceScore": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "GlobalBalanceScore",
-            "rid": "ri.EquilibriumSnapshot.globalBalanceScore",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1356,24 +1432,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "imbalancedNodeCount": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "ImbalancedNodeCount",
-            "rid": "ri.EquilibriumSnapshot.imbalancedNodeCount",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.EquilibriumSnapshot.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "snapshotId": {
+          "pregelIterations": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "PregelIterations",
+            "rid": "ri.EquilibriumSnapshot.pregelIterations",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SnapshotId",
-            "rid": "ri.EquilibriumSnapshot.snapshotId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.EquilibriumSnapshot.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "snapshotTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "SnapshotTimestamp",
+            "rid": "ri.EquilibriumSnapshot.snapshotTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "stressLevel": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "StressLevel",
+            "rid": "ri.EquilibriumSnapshot.stressLevel",
             "status": {
               "type": "active"
             },
@@ -1407,14 +1519,14 @@
         },
         "rid": "ri.EquilibriumSnapshot",
         "status": "ACTIVE",
-        "titleProperty": "snapshotId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "OutboxSignal": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1426,9 +1538,18 @@
           "apiName": "triggeringExposure",
           "cardinality": "ONE",
           "displayName": "triggeringExposure",
-          "foreignKeyPropertyApiName": "exposureId",
+          "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.CompanyExposure.exposure-triggers-outbox.OutboxSignal",
           "objectTypeApiName": "CompanyExposure",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "originatingSignal",
+          "cardinality": "ONE",
+          "displayName": "originatingSignal",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.SupplyDemandSignal.signal-originates-from-actor.OutboxSignal",
+          "objectTypeApiName": "SupplyDemandSignal",
           "status": "ACTIVE"
         }
       ],
@@ -1436,7 +1557,7 @@
         "aliases": [],
         "apiName": "OutboxSignal",
         "datasources": [],
-        "description": "A target-company signal written to the outbox for downstream notification and consumption.",
+        "description": "Target-company signal written to the outbox for downstream dispatch to domain actors.",
         "displayName": "Outbox Signal",
         "icon": {
           "color": "#2D72D2",
@@ -1444,8 +1565,20 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "outboxSignalId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.OutboxSignal.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1482,24 +1615,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "executionMode": {
+          "entityId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ExecutionMode",
-            "rid": "ri.OutboxSignal.executionMode",
+            "displayName": "EntityId",
+            "rid": "ri.OutboxSignal.entityId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "exposureId": {
+          "executionMode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ExposureId",
-            "rid": "ri.OutboxSignal.exposureId",
+            "displayName": "ExecutionMode",
+            "rid": "ri.OutboxSignal.executionMode",
             "status": {
               "type": "active"
             },
@@ -1518,60 +1651,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isDelivered": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsDelivered",
-            "rid": "ri.OutboxSignal.isDelivered",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "outboxSignalId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "OutboxSignalId",
-            "rid": "ri.OutboxSignal.outboxSignalId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.OutboxSignal.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "payloadSizeBytes": {
+          "payloadDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PayloadDigest",
+            "rid": "ri.OutboxSignal.payloadDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.OutboxSignal.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "retryCount": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "PayloadSizeBytes",
-            "rid": "ri.OutboxSignal.payloadSizeBytes",
+            "displayName": "RetryCount",
+            "rid": "ri.OutboxSignal.retryCount",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "signalType": {
+          "targetActorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SignalType",
-            "rid": "ri.OutboxSignal.signalType",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "targetCompany": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "TargetCompany",
-            "rid": "ri.OutboxSignal.targetCompany",
+            "displayName": "TargetActorId",
+            "rid": "ri.OutboxSignal.targetActorId",
             "status": {
               "type": "active"
             },
@@ -1605,14 +1738,14 @@
         },
         "rid": "ri.OutboxSignal",
         "status": "ACTIVE",
-        "titleProperty": "outboxSignalId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "StressPropagationRun": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1621,19 +1754,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "exposureRecords",
-          "cardinality": "MANY",
-          "displayName": "exposureRecords",
-          "linkTypeRid": "ri.StressPropagationRun.run-produces-exposure.CompanyExposure",
-          "objectTypeApiName": "CompanyExposure",
+          "apiName": "drivingSnapshot",
+          "cardinality": "ONE",
+          "displayName": "drivingSnapshot",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.EquilibriumSnapshot.snapshot-drives-propagation.StressPropagationRun",
+          "objectTypeApiName": "EquilibriumSnapshot",
           "status": "ACTIVE"
         },
         {
-          "apiName": "inputSignals",
+          "apiName": "exposures",
           "cardinality": "MANY",
-          "displayName": "inputSignals",
-          "linkTypeRid": "ri.StressPropagationRun.run-consumes-signals.SupplyDemandSignal",
-          "objectTypeApiName": "SupplyDemandSignal",
+          "displayName": "exposures",
+          "linkTypeRid": "ri.StressPropagationRun.propagation-yields-exposure.CompanyExposure",
+          "objectTypeApiName": "CompanyExposure",
           "status": "ACTIVE"
         }
       ],
@@ -1641,7 +1775,7 @@
         "aliases": [],
         "apiName": "StressPropagationRun",
         "datasources": [],
-        "description": "A single bounded Pregel execution that propagates shock signals through the supply chain graph.",
+        "description": "Record of a bounded Pregel stress propagation execution over the supply chain graph.",
         "displayName": "Stress Propagation Run",
         "icon": {
           "color": "#2D72D2",
@@ -1649,8 +1783,20 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "runId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.StressPropagationRun.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "completedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1687,6 +1833,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.StressPropagationRun.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1711,36 +1869,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "iterationsExecuted": {
+          "maxPropagationDepth": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "IterationsExecuted",
-            "rid": "ri.StressPropagationRun.iterationsExecuted",
+            "displayName": "MaxPropagationDepth",
+            "rid": "ri.StressPropagationRun.maxPropagationDepth",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "maxIterations": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "MaxIterations",
-            "rid": "ri.StressPropagationRun.maxIterations",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "runId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RunId",
-            "rid": "ri.StressPropagationRun.runId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.StressPropagationRun.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.StressPropagationRun.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "shockCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ShockCount",
+            "rid": "ri.StressPropagationRun.shockCount",
             "status": {
               "type": "active"
             },
@@ -1798,14 +1968,14 @@
         },
         "rid": "ri.StressPropagationRun",
         "status": "ACTIVE",
-        "titleProperty": "runId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "SupplyDemandSignal": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1814,20 +1984,37 @@
       },
       "linkTypes": [
         {
-          "apiName": "exposureRecords",
+          "apiName": "snapshots",
           "cardinality": "MANY",
-          "displayName": "exposureRecords",
-          "linkTypeRid": "ri.SupplyDemandSignal.signal-originates-from-actor.CompanyExposure",
-          "objectTypeApiName": "CompanyExposure",
+          "displayName": "snapshots",
+          "linkTypeRid": "ri.SupplyDemandSignal.signal-feeds-snapshot.EquilibriumSnapshot",
+          "objectTypeApiName": "EquilibriumSnapshot",
           "status": "ACTIVE"
         },
         {
-          "apiName": "consumingRun",
+          "apiName": "outboxSignals",
+          "cardinality": "MANY",
+          "displayName": "outboxSignals",
+          "linkTypeRid": "ri.SupplyDemandSignal.signal-originates-from-actor.OutboxSignal",
+          "objectTypeApiName": "OutboxSignal",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
           "cardinality": "ONE",
-          "displayName": "consumingRun",
-          "foreignKeyPropertyApiName": "runId",
-          "linkTypeRid": "ri.StressPropagationRun.run-consumes-signals.SupplyDemandSignal",
-          "objectTypeApiName": "StressPropagationRun",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.jukyu-supply-demand-to-repository-anchor.SupplyDemandSignal",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.jukyu-supply-demand-to-canonical-parent.SupplyDemandSignal",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1835,7 +2022,7 @@
         "aliases": [],
         "apiName": "SupplyDemandSignal",
         "datasources": [],
-        "description": "A normalized supply or demand signal ingested from a domain actor, representing a quantified imbalance at a node in the supply chain.",
+        "description": "Normalized supply or demand signal ingested from a domain actor and adapted into the jukyu equilibrium model.",
         "displayName": "Supply-Demand Signal",
         "icon": {
           "color": "#2D72D2",
@@ -1843,14 +2030,14 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "signalId",
+        "primaryKey": "entityId",
         "properties": {
-          "commodityCode": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CommodityCode",
-            "rid": "ri.SupplyDemandSignal.commodityCode",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SupplyDemandSignal.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1869,24 +2056,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "direction": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Direction",
-            "rid": "ri.SupplyDemandSignal.direction",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
             "rid": "ri.SupplyDemandSignal.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.SupplyDemandSignal.entityId",
             "status": {
               "type": "active"
             },
@@ -1929,36 +2116,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isNormalized": {
+          "normalized": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsNormalized",
-            "rid": "ri.SupplyDemandSignal.isNormalized",
+            "displayName": "Normalized",
+            "rid": "ri.SupplyDemandSignal.normalized",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "runId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RunId",
-            "rid": "ri.SupplyDemandSignal.runId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SupplyDemandSignal.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "signalId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SignalId",
-            "rid": "ri.SupplyDemandSignal.signalId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SupplyDemandSignal.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "signalType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SignalType",
+            "rid": "ri.SupplyDemandSignal.signalType",
             "status": {
               "type": "active"
             },
@@ -2001,12 +2200,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "volumeUnits": {
+          "volume": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "VolumeUnits",
-            "rid": "ri.SupplyDemandSignal.volumeUnits",
+            "displayName": "Volume",
+            "rid": "ri.SupplyDemandSignal.volume",
             "status": {
               "type": "active"
             },
@@ -2016,57 +2215,179 @@
         },
         "rid": "ri.SupplyDemandSignal",
         "status": "ACTIVE",
-        "titleProperty": "signalId"
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "jukyuSupplyDemandGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "jukyuSupplyDemandGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.jukyu-supply-demand-to-repository-anchor.SupplyDemandSignal",
+          "objectTypeApiName": "SupplyDemandSignal",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "jukyuSupplyDemandDomainItems",
+          "cardinality": "MANY",
+          "displayName": "jukyuSupplyDemandDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.jukyu-supply-demand-to-canonical-parent.SupplyDemandSignal",
+          "objectTypeApiName": "SupplyDemandSignal",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiJukyu",
-    "description": "Ontology for normalizing cross-domain supply/demand signals, propagating stress through the global supply chain, and ranking company exposure via bounded Pregel computation.",
-    "displayName": "Jukyu Supply-Demand System-of-Systems",
+    "description": "Ontology for the jukyu system-of-systems actor that normalizes supply/demand signals, runs bounded Pregel stress propagation, ranks company exposure, and dispatches outbox signals.",
+    "displayName": "Jukyu Supply-Demand Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-jukyu-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

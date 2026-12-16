@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { CompanyExposure } from './CompanyExposure.js';
+import type { SupplyDemandSignal } from './SupplyDemandSignal.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,25 +18,33 @@ import type {
 
 export namespace OutboxSignal {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'dispatchedAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
-    | 'exposureId'
     | 'governanceStatus'
-    | 'isDelivered'
-    | 'outboxSignalId'
-    | 'payloadSizeBytes'
-    | 'signalType'
-    | 'targetCompany'
+    | 'ontologyVerificationState'
+    | 'payloadDigest'
+    | 'repositoryAnchorId'
+    | 'retryCount'
+    | 'targetActorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly originatingSignal: $SingleLinkAccessor<SupplyDemandSignal>;
     readonly triggeringExposure: $SingleLinkAccessor<CompanyExposure>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,15 +66,15 @@ export namespace OutboxSignal {
     /**
      *   property status: active
      *
-     *   display name: 'ExecutionMode'
+     *   display name: 'EntityId'
      */
-    readonly executionMode: $PropType['string'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ExposureId'
+     *   display name: 'ExecutionMode'
      */
-    readonly exposureId: $PropType['string'] | undefined;
+    readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -75,33 +84,33 @@ export namespace OutboxSignal {
     /**
      *   property status: active
      *
-     *   display name: 'IsDelivered'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isDelivered: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OutboxSignalId'
+     *   display name: 'PayloadDigest'
      */
-    readonly outboxSignalId: $PropType['string'];
+    readonly payloadDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PayloadSizeBytes'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly payloadSizeBytes: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SignalType'
+     *   display name: 'RetryCount'
      */
-    readonly signalType: $PropType['string'] | undefined;
+    readonly retryCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TargetCompany'
+     *   display name: 'TargetActorId'
      */
-    readonly targetCompany: $PropType['string'] | undefined;
+    readonly targetActorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -135,16 +144,16 @@ export interface OutboxSignal extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'OutboxSignal';
-  primaryKeyApiName: 'outboxSignalId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: OutboxSignal.ObjectSet;
     props: OutboxSignal.Props;
     linksType: OutboxSignal.Links;
     strictProps: OutboxSignal.StrictProps;
-    requiredProps: 'outboxSignalId';
+    requiredProps: 'entityId';
     apiName: 'OutboxSignal';
-    description: 'A target-company signal written to the outbox for downstream notification and consumption.';
+    description: 'Target-company signal written to the outbox for downstream dispatch to domain actors.';
     displayName: 'Outbox Signal';
     icon: {
       type: 'blueprint';
@@ -153,18 +162,25 @@ export interface OutboxSignal extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      originatingSignal: $ObjectMetadata.Link<SupplyDemandSignal, false>;
       triggeringExposure: $ObjectMetadata.Link<CompanyExposure, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'outboxSignalId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,15 +202,15 @@ export interface OutboxSignal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExecutionMode'
+       *   display name: 'EntityId'
        */
-      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ExposureId'
+       *   display name: 'ExecutionMode'
        */
-      exposureId: $PropertyDef<'string', 'nullable', 'single'>;
+      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,33 +220,33 @@ export interface OutboxSignal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsDelivered'
+       *   display name: 'OntologyVerificationState'
        */
-      isDelivered: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OutboxSignalId'
+       *   display name: 'PayloadDigest'
        */
-      outboxSignalId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      payloadDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PayloadSizeBytes'
+       *   display name: 'RepositoryAnchorId'
        */
-      payloadSizeBytes: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SignalType'
+       *   display name: 'RetryCount'
        */
-      signalType: $PropertyDef<'string', 'nullable', 'single'>;
+      retryCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TargetCompany'
+       *   display name: 'TargetActorId'
        */
-      targetCompany: $PropertyDef<'string', 'nullable', 'single'>;
+      targetActorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,7 +262,7 @@ export interface OutboxSignal extends $ObjectTypeDefinition {
     };
     rid: 'ri.OutboxSignal';
     status: 'ACTIVE';
-    titleProperty: 'outboxSignalId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -256,7 +272,7 @@ export const OutboxSignal = {
   type: 'object',
   apiName: 'OutboxSignal',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'outboxSignalId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.OutboxSignal',

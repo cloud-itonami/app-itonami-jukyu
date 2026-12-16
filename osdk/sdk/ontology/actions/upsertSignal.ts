@@ -11,10 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace upsertSignal {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    commodityCode: {
-      displayName: 'CommodityCode';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -23,17 +23,17 @@ export namespace upsertSignal {
       nullable: false;
       type: 'timestamp';
     };
-    direction: {
-      displayName: 'Direction';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -53,20 +53,26 @@ export namespace upsertSignal {
       nullable: true;
       type: 'timestamp';
     };
-    isNormalized: {
-      displayName: 'IsNormalized';
+    normalized: {
+      displayName: 'Normalized';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    runId: {
-      displayName: 'RunId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    signalId: {
-      displayName: 'SignalId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    signalType: {
+      displayName: 'SignalType';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -89,8 +95,8 @@ export namespace upsertSignal {
       nullable: false;
       type: 'string';
     };
-    volumeUnits: {
-      displayName: 'VolumeUnits';
+    volume: {
+      displayName: 'Volume';
       multiplicity: false;
       nullable: false;
       type: 'double';
@@ -98,16 +104,16 @@ export namespace upsertSignal {
   };
 
   /**
-   * Ingest or update a normalized supply/demand signal from a domain actor into the system.
+   * Create or update a normalized supply-demand signal ingested from a domain actor.
    */
   export interface Params {
-    readonly commodityCode: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly direction?: ActionParam.PrimitiveType<'string'> | null;
-
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
@@ -115,11 +121,13 @@ export namespace upsertSignal {
 
     readonly ingestedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly isNormalized?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly normalized?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly runId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly signalId: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly signalType: ActionParam.PrimitiveType<'string'>;
 
     readonly sourceActorId: ActionParam.PrimitiveType<'string'>;
 
@@ -127,13 +135,13 @@ export namespace upsertSignal {
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly volumeUnits: ActionParam.PrimitiveType<'double'>;
+    readonly volume: ActionParam.PrimitiveType<'double'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Ingest or update a normalized supply/demand signal from a domain actor into the system.
+     * Create or update a normalized supply-demand signal ingested from a domain actor.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: upsertSignal.Params,
@@ -148,31 +156,32 @@ export namespace upsertSignal {
 }
 
 /**
- * Ingest or update a normalized supply/demand signal from a domain actor into the system.
+ * Create or update a normalized supply-demand signal ingested from a domain actor.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} commodityCode
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} [direction]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"timestamp">} [ingestedAt]
- * @param {ActionParam.PrimitiveType<"boolean">} [isNormalized]
- * @param {ActionParam.PrimitiveType<"string">} [runId]
- * @param {ActionParam.PrimitiveType<"string">} signalId
+ * @param {ActionParam.PrimitiveType<"boolean">} [normalized]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} signalType
  * @param {ActionParam.PrimitiveType<"string">} sourceActorId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"double">} volumeUnits
+ * @param {ActionParam.PrimitiveType<"double">} volume
  */
 export interface upsertSignal extends ActionDefinition<upsertSignal.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'upsertSignal';
-    description: 'Ingest or update a normalized supply/demand signal from a domain actor into the system.';
+    description: 'Create or update a normalized supply-demand signal ingested from a domain actor.';
     displayName: 'Upsert Supply-Demand Signal';
     modifiedEntities: {
       SupplyDemandSignal: {

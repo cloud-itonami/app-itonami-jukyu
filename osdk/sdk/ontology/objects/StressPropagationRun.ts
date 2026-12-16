@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { EquilibriumSnapshot } from './EquilibriumSnapshot.js';
 import type { CompanyExposure } from './CompanyExposure.js';
-import type { SupplyDemandSignal } from './SupplyDemandSignal.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,25 +18,34 @@ import type {
 
 export namespace StressPropagationRun {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'completedAt'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'iterationsExecuted'
-    | 'maxIterations'
-    | 'runId'
+    | 'maxPropagationDepth'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'shockCount'
     | 'startedAt'
     | 'status'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly exposureRecords: CompanyExposure.ObjectSet;
-    readonly inputSignals: SupplyDemandSignal.ObjectSet;
+    readonly drivingSnapshot: $SingleLinkAccessor<EquilibriumSnapshot>;
+    readonly exposures: CompanyExposure.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,6 +67,12 @@ export namespace StressPropagationRun {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -70,21 +85,27 @@ export namespace StressPropagationRun {
     /**
      *   property status: active
      *
-     *   display name: 'IterationsExecuted'
+     *   display name: 'MaxPropagationDepth'
      */
-    readonly iterationsExecuted: $PropType['integer'] | undefined;
+    readonly maxPropagationDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MaxIterations'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly maxIterations: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RunId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly runId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ShockCount'
+     */
+    readonly shockCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -130,16 +151,16 @@ export interface StressPropagationRun extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'StressPropagationRun';
-  primaryKeyApiName: 'runId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: StressPropagationRun.ObjectSet;
     props: StressPropagationRun.Props;
     linksType: StressPropagationRun.Links;
     strictProps: StressPropagationRun.StrictProps;
-    requiredProps: 'runId';
+    requiredProps: 'entityId';
     apiName: 'StressPropagationRun';
-    description: 'A single bounded Pregel execution that propagates shock signals through the supply chain graph.';
+    description: 'Record of a bounded Pregel stress propagation execution over the supply chain graph.';
     displayName: 'Stress Propagation Run';
     icon: {
       type: 'blueprint';
@@ -148,19 +169,25 @@ export interface StressPropagationRun extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      exposureRecords: $ObjectMetadata.Link<CompanyExposure, true>;
-      inputSignals: $ObjectMetadata.Link<SupplyDemandSignal, true>;
+      drivingSnapshot: $ObjectMetadata.Link<EquilibriumSnapshot, false>;
+      exposures: $ObjectMetadata.Link<CompanyExposure, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'runId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,6 +209,12 @@ export interface StressPropagationRun extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -194,21 +227,27 @@ export interface StressPropagationRun extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IterationsExecuted'
+       *   display name: 'MaxPropagationDepth'
        */
-      iterationsExecuted: $PropertyDef<'integer', 'nullable', 'single'>;
+      maxPropagationDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MaxIterations'
+       *   display name: 'OntologyVerificationState'
        */
-      maxIterations: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RunId'
+       *   display name: 'RepositoryAnchorId'
        */
-      runId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ShockCount'
+       */
+      shockCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -236,7 +275,7 @@ export interface StressPropagationRun extends $ObjectTypeDefinition {
     };
     rid: 'ri.StressPropagationRun';
     status: 'ACTIVE';
-    titleProperty: 'runId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -246,7 +285,7 @@ export const StressPropagationRun = {
   type: 'object',
   apiName: 'StressPropagationRun',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'runId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.StressPropagationRun',

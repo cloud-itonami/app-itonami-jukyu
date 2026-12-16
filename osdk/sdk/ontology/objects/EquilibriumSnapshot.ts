@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CompanyExposure } from './CompanyExposure.js';
+import type { SupplyDemandSignal } from './SupplyDemandSignal.js';
+import type { StressPropagationRun } from './StressPropagationRun.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,29 +18,46 @@ import type {
 
 export namespace EquilibriumSnapshot {
   export type PropertyKeys =
-    | 'capturedAt'
+    | 'balanceRatio'
+    | 'canonicalTargetId'
+    | 'converged'
     | 'createdAt'
-    | 'dominantCommodity'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
-    | 'globalBalanceScore'
     | 'governanceStatus'
-    | 'imbalancedNodeCount'
-    | 'snapshotId'
+    | 'ontologyVerificationState'
+    | 'pregelIterations'
+    | 'repositoryAnchorId'
+    | 'snapshotTimestamp'
+    | 'stressLevel'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly exposureRecords: CompanyExposure.ObjectSet;
+    readonly propagationRuns: StressPropagationRun.ObjectSet;
+    readonly sourceSignals: $SingleLinkAccessor<SupplyDemandSignal>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CapturedAt'
+     *   display name: 'BalanceRatio'
      */
-    readonly capturedAt: $PropType['timestamp'] | undefined;
+    readonly balanceRatio: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Converged'
+     */
+    readonly converged: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -49,15 +67,15 @@ export namespace EquilibriumSnapshot {
     /**
      *   property status: active
      *
-     *   display name: 'DominantCommodity'
-     */
-    readonly dominantCommodity: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -67,27 +85,39 @@ export namespace EquilibriumSnapshot {
     /**
      *   property status: active
      *
-     *   display name: 'GlobalBalanceScore'
-     */
-    readonly globalBalanceScore: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ImbalancedNodeCount'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly imbalancedNodeCount: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SnapshotId'
+     *   display name: 'PregelIterations'
      */
-    readonly snapshotId: $PropType['string'];
+    readonly pregelIterations: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SnapshotTimestamp'
+     */
+    readonly snapshotTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StressLevel'
+     */
+    readonly stressLevel: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -121,16 +151,16 @@ export interface EquilibriumSnapshot extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'EquilibriumSnapshot';
-  primaryKeyApiName: 'snapshotId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: EquilibriumSnapshot.ObjectSet;
     props: EquilibriumSnapshot.Props;
     linksType: EquilibriumSnapshot.Links;
     strictProps: EquilibriumSnapshot.StrictProps;
-    requiredProps: 'snapshotId';
+    requiredProps: 'entityId';
     apiName: 'EquilibriumSnapshot';
-    description: 'A point-in-time snapshot of supply-demand equilibrium across the global network.';
+    description: 'Point-in-time capture of the supply-demand equilibrium state computed by the Pregel graph engine.';
     displayName: 'Equilibrium Snapshot';
     icon: {
       type: 'blueprint';
@@ -139,24 +169,37 @@ export interface EquilibriumSnapshot extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      exposureRecords: $ObjectMetadata.Link<CompanyExposure, true>;
+      propagationRuns: $ObjectMetadata.Link<StressPropagationRun, true>;
+      sourceSignals: $ObjectMetadata.Link<SupplyDemandSignal, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'snapshotId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CapturedAt'
+       *   display name: 'BalanceRatio'
        */
-      capturedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      balanceRatio: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Converged'
+       */
+      converged: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -166,15 +209,15 @@ export interface EquilibriumSnapshot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DominantCommodity'
-       */
-      dominantCommodity: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,27 +227,39 @@ export interface EquilibriumSnapshot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GlobalBalanceScore'
-       */
-      globalBalanceScore: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ImbalancedNodeCount'
+       *   display name: 'OntologyVerificationState'
        */
-      imbalancedNodeCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SnapshotId'
+       *   display name: 'PregelIterations'
        */
-      snapshotId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      pregelIterations: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SnapshotTimestamp'
+       */
+      snapshotTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StressLevel'
+       */
+      stressLevel: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,7 +275,7 @@ export interface EquilibriumSnapshot extends $ObjectTypeDefinition {
     };
     rid: 'ri.EquilibriumSnapshot';
     status: 'ACTIVE';
-    titleProperty: 'snapshotId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -230,7 +285,7 @@ export const EquilibriumSnapshot = {
   type: 'object',
   apiName: 'EquilibriumSnapshot',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'snapshotId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.EquilibriumSnapshot',

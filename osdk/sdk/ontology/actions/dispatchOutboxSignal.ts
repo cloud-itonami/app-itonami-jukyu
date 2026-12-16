@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace dispatchOutboxSignal {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -20,7 +26,7 @@ export namespace dispatchOutboxSignal {
     dispatchedAt: {
       displayName: 'DispatchedAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
     };
     egressPermitted: {
@@ -29,16 +35,16 @@ export namespace dispatchOutboxSignal {
       nullable: false;
       type: 'boolean';
     };
-    executionMode: {
-      displayName: 'ExecutionMode';
+    entityId: {
+      displayName: 'EntityId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    exposureId: {
-      displayName: 'ExposureId';
+    executionMode: {
+      displayName: 'ExecutionMode';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'string';
     };
     governanceStatus: {
@@ -47,32 +53,32 @@ export namespace dispatchOutboxSignal {
       nullable: false;
       type: 'string';
     };
-    isDelivered: {
-      displayName: 'IsDelivered';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    outboxSignalId: {
-      displayName: 'OutboxSignalId';
+    payloadDigest: {
+      displayName: 'PayloadDigest';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    payloadSizeBytes: {
-      displayName: 'PayloadSizeBytes';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    retryCount: {
+      displayName: 'RetryCount';
+      multiplicity: false;
+      nullable: true;
       type: 'integer';
     };
-    signalType: {
-      displayName: 'SignalType';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    targetCompany: {
-      displayName: 'TargetCompany';
+    targetActorId: {
+      displayName: 'TargetActorId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -92,30 +98,32 @@ export namespace dispatchOutboxSignal {
   };
 
   /**
-   * Write a target-company notification signal to the outbox for downstream delivery.
+   * Write a target-company signal to the outbox for downstream dispatch to domain actors.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly dispatchedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly dispatchedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly executionMode: ActionParam.PrimitiveType<'string'>;
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
-    readonly exposureId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isDelivered?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly outboxSignalId: ActionParam.PrimitiveType<'string'>;
+    readonly payloadDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly payloadSizeBytes: ActionParam.PrimitiveType<'integer'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly signalType: ActionParam.PrimitiveType<'string'>;
+    readonly retryCount?: ActionParam.PrimitiveType<'integer'> | null;
 
-    readonly targetCompany: ActionParam.PrimitiveType<'string'>;
+    readonly targetActorId: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +133,7 @@ export namespace dispatchOutboxSignal {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Write a target-company notification signal to the outbox for downstream delivery.
+     * Write a target-company signal to the outbox for downstream dispatch to domain actors.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: dispatchOutboxSignal.Params,
@@ -140,30 +148,31 @@ export namespace dispatchOutboxSignal {
 }
 
 /**
- * Write a target-company notification signal to the outbox for downstream delivery.
+ * Write a target-company signal to the outbox for downstream dispatch to domain actors.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"timestamp">} [dispatchedAt]
+ * @param {ActionParam.PrimitiveType<"timestamp">} dispatchedAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} [exposureId]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isDelivered]
- * @param {ActionParam.PrimitiveType<"string">} outboxSignalId
- * @param {ActionParam.PrimitiveType<"integer">} payloadSizeBytes
- * @param {ActionParam.PrimitiveType<"string">} signalType
- * @param {ActionParam.PrimitiveType<"string">} targetCompany
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} payloadDigest
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} [retryCount]
+ * @param {ActionParam.PrimitiveType<"string">} targetActorId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface dispatchOutboxSignal extends ActionDefinition<dispatchOutboxSignal.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'dispatchOutboxSignal';
-    description: 'Write a target-company notification signal to the outbox for downstream delivery.';
+    description: 'Write a target-company signal to the outbox for downstream dispatch to domain actors.';
     displayName: 'Dispatch Outbox Signal';
     modifiedEntities: {
       OutboxSignal: {

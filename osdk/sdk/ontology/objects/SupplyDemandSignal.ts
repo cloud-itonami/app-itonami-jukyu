@@ -1,8 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CompanyExposure } from './CompanyExposure.js';
-import type { StressPropagationRun } from './StressPropagationRun.js';
+import type { EquilibriumSnapshot } from './EquilibriumSnapshot.js';
+import type { OutboxSignal } from './OutboxSignal.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,33 +20,36 @@ import type {
 
 export namespace SupplyDemandSignal {
   export type PropertyKeys =
-    | 'commodityCode'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'direction'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'ingestedAt'
-    | 'isNormalized'
-    | 'runId'
-    | 'signalId'
+    | 'normalized'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'signalType'
     | 'sourceActorId'
     | 'updatedAt'
     | 'validationDigest'
-    | 'volumeUnits';
+    | 'volume';
 
   export interface Links {
-    readonly consumingRun: $SingleLinkAccessor<StressPropagationRun>;
-    readonly exposureRecords: CompanyExposure.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly outboxSignals: OutboxSignal.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly snapshots: EquilibriumSnapshot.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CommodityCode'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly commodityCode: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -54,15 +59,15 @@ export namespace SupplyDemandSignal {
     /**
      *   property status: active
      *
-     *   display name: 'Direction'
-     */
-    readonly direction: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -84,21 +89,27 @@ export namespace SupplyDemandSignal {
     /**
      *   property status: active
      *
-     *   display name: 'IsNormalized'
+     *   display name: 'Normalized'
      */
-    readonly isNormalized: $PropType['boolean'] | undefined;
+    readonly normalized: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RunId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly runId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SignalId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly signalId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SignalType'
+     */
+    readonly signalType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -120,9 +131,9 @@ export namespace SupplyDemandSignal {
     /**
      *   property status: active
      *
-     *   display name: 'VolumeUnits'
+     *   display name: 'Volume'
      */
-    readonly volumeUnits: $PropType['double'] | undefined;
+    readonly volume: $PropType['double'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -144,16 +155,16 @@ export interface SupplyDemandSignal extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'SupplyDemandSignal';
-  primaryKeyApiName: 'signalId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: SupplyDemandSignal.ObjectSet;
     props: SupplyDemandSignal.Props;
     linksType: SupplyDemandSignal.Links;
     strictProps: SupplyDemandSignal.StrictProps;
-    requiredProps: 'signalId';
+    requiredProps: 'entityId';
     apiName: 'SupplyDemandSignal';
-    description: 'A normalized supply or demand signal ingested from a domain actor, representing a quantified imbalance at a node in the supply chain.';
+    description: 'Normalized supply or demand signal ingested from a domain actor and adapted into the jukyu equilibrium model.';
     displayName: 'Supply-Demand Signal';
     icon: {
       type: 'blueprint';
@@ -162,25 +173,27 @@ export interface SupplyDemandSignal extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      consumingRun: $ObjectMetadata.Link<StressPropagationRun, false>;
-      exposureRecords: $ObjectMetadata.Link<CompanyExposure, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      outboxSignals: $ObjectMetadata.Link<OutboxSignal, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      snapshots: $ObjectMetadata.Link<EquilibriumSnapshot, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'signalId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CommodityCode'
+       *   display name: 'CanonicalTargetId'
        */
-      commodityCode: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,15 +203,15 @@ export interface SupplyDemandSignal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Direction'
-       */
-      direction: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,21 +233,27 @@ export interface SupplyDemandSignal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsNormalized'
+       *   display name: 'Normalized'
        */
-      isNormalized: $PropertyDef<'boolean', 'nullable', 'single'>;
+      normalized: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RunId'
+       *   display name: 'OntologyVerificationState'
        */
-      runId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SignalId'
+       *   display name: 'RepositoryAnchorId'
        */
-      signalId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SignalType'
+       */
+      signalType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -256,13 +275,13 @@ export interface SupplyDemandSignal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VolumeUnits'
+       *   display name: 'Volume'
        */
-      volumeUnits: $PropertyDef<'double', 'nullable', 'single'>;
+      volume: $PropertyDef<'double', 'nullable', 'single'>;
     };
     rid: 'ri.SupplyDemandSignal';
     status: 'ACTIVE';
-    titleProperty: 'signalId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -272,7 +291,7 @@ export const SupplyDemandSignal = {
   type: 'object',
   apiName: 'SupplyDemandSignal',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'signalId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.SupplyDemandSignal',

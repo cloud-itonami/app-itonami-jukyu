@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace rankCompanyExposure {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     companyName: {
       displayName: 'CompanyName';
       multiplicity: false;
@@ -29,14 +35,14 @@ export namespace rankCompanyExposure {
       nullable: false;
       type: 'boolean';
     };
-    executionMode: {
-      displayName: 'ExecutionMode';
+    entityId: {
+      displayName: 'EntityId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    exposureId: {
-      displayName: 'ExposureId';
+    executionMode: {
+      displayName: 'ExecutionMode';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -47,47 +53,41 @@ export namespace rankCompanyExposure {
       nullable: false;
       type: 'integer';
     };
+    exposureScore: {
+      displayName: 'ExposureScore';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    lastEvaluatedAt: {
-      displayName: 'LastEvaluatedAt';
+    isCritical: {
+      displayName: 'IsCritical';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    lastRankedAt: {
+      displayName: 'LastRankedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    runId: {
-      displayName: 'RunId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    sectorCode: {
-      displayName: 'SectorCode';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
-    };
-    signalId: {
-      displayName: 'SignalId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    snapshotId: {
-      displayName: 'SnapshotId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    stressScore: {
-      displayName: 'StressScore';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -104,34 +104,34 @@ export namespace rankCompanyExposure {
   };
 
   /**
-   * Recompute and rank company exposure scores based on the latest propagation results.
+   * Compute and persist the ranked exposure profile for companies from propagation results.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly companyName: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly executionMode: ActionParam.PrimitiveType<'string'>;
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
-    readonly exposureId: ActionParam.PrimitiveType<'string'>;
+    readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly exposureRank: ActionParam.PrimitiveType<'integer'>;
 
+    readonly exposureScore: ActionParam.PrimitiveType<'double'>;
+
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastEvaluatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly isCritical?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly runId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly lastRankedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly sectorCode?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly signalId?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly snapshotId?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly stressScore: ActionParam.PrimitiveType<'double'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -141,7 +141,7 @@ export namespace rankCompanyExposure {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Recompute and rank company exposure scores based on the latest propagation results.
+     * Compute and persist the ranked exposure profile for companies from propagation results.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: rankCompanyExposure.Params,
@@ -156,32 +156,32 @@ export namespace rankCompanyExposure {
 }
 
 /**
- * Recompute and rank company exposure scores based on the latest propagation results.
+ * Compute and persist the ranked exposure profile for companies from propagation results.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} companyName
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} exposureId
  * @param {ActionParam.PrimitiveType<"integer">} exposureRank
+ * @param {ActionParam.PrimitiveType<"double">} exposureScore
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastEvaluatedAt]
- * @param {ActionParam.PrimitiveType<"string">} [runId]
- * @param {ActionParam.PrimitiveType<"string">} [sectorCode]
- * @param {ActionParam.PrimitiveType<"string">} [signalId]
- * @param {ActionParam.PrimitiveType<"string">} [snapshotId]
- * @param {ActionParam.PrimitiveType<"double">} stressScore
+ * @param {ActionParam.PrimitiveType<"boolean">} [isCritical]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastRankedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface rankCompanyExposure extends ActionDefinition<rankCompanyExposure.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'rankCompanyExposure';
-    description: 'Recompute and rank company exposure scores based on the latest propagation results.';
+    description: 'Compute and persist the ranked exposure profile for companies from propagation results.';
     displayName: 'Rank Company Exposure';
     modifiedEntities: {
       CompanyExposure: {

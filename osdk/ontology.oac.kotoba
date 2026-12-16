@@ -6,103 +6,122 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-jukyu")
   (:iri-base "https://itonami.cloud/ns/jukyu-supply-demand#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :jukyu-supply-demand/SupplyDemandSignal
     (:extends [:kotoba/Resource])
-    (:implements [:jukyu-supply-demand/DomainGovernedArtifact])
-    (:primary-key :jukyu-supply-demand/signalId)
-    (:required [:jukyu-supply-demand/signalId :jukyu-supply-demand/sourceActorId :jukyu-supply-demand/commodityCode :jukyu-supply-demand/volumeUnits :jukyu-supply-demand/direction :jukyu-supply-demand/ingestedAt :jukyu-supply-demand/isNormalized :jukyu-supply-demand/runId])
-    (:invariant "A signal must have a valid sourceActorId and direction before it can be marked as normalized.")
-    (:meaning "Normalized input artifact from domain actors"))
-
-  (class :jukyu-supply-demand/CompanyExposure
-    (:extends [:kotoba/Resource])
-    (:implements [:jukyu-supply-demand/DomainGovernedArtifact])
-    (:primary-key :jukyu-supply-demand/exposureId)
-    (:required [:jukyu-supply-demand/exposureId :jukyu-supply-demand/companyName :jukyu-supply-demand/exposureRank :jukyu-supply-demand/stressScore :jukyu-supply-demand/sectorCode :jukyu-supply-demand/lastEvaluatedAt :jukyu-supply-demand/signalId :jukyu-supply-demand/runId :jukyu-supply-demand/snapshotId])
-    (:invariant "exposureRank must be a positive integer and stressScore must be non-negative.")
-    (:meaning "Ranked output artifact representing company-level risk"))
-
-  (class :jukyu-supply-demand/StressPropagationRun
-    (:extends [:kotoba/Resource])
-    (:implements [:jukyu-supply-demand/DomainGovernedArtifact])
-    (:primary-key :jukyu-supply-demand/runId)
-    (:required [:jukyu-supply-demand/runId :jukyu-supply-demand/startedAt :jukyu-supply-demand/completedAt :jukyu-supply-demand/maxIterations :jukyu-supply-demand/iterationsExecuted :jukyu-supply-demand/status])
-    (:invariant "iterationsExecuted must never exceed maxIterations, and status transitions are monotonic (pending → running → completed|failed).")
-    (:meaning "Computation lifecycle artifact for Pregel execution"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :jukyu-supply-demand/entityId)
+    (:required [:jukyu-supply-demand/entityId :jukyu-supply-demand/sourceActorId :jukyu-supply-demand/signalType :jukyu-supply-demand/volume :jukyu-supply-demand/ingestedAt :jukyu-supply-demand/normalized])
+    (:invariant "A signal must have a valid sourceActorId and a non-negative volume before normalization.")
+    (:meaning "Normalized input artifact from upstream domain actors"))
 
   (class :jukyu-supply-demand/EquilibriumSnapshot
     (:extends [:kotoba/Resource])
-    (:implements [:jukyu-supply-demand/DomainGovernedArtifact])
-    (:primary-key :jukyu-supply-demand/snapshotId)
-    (:required [:jukyu-supply-demand/snapshotId :jukyu-supply-demand/capturedAt :jukyu-supply-demand/globalBalanceScore :jukyu-supply-demand/imbalancedNodeCount :jukyu-supply-demand/dominantCommodity])
-    (:invariant "globalBalanceScore must be in [-1.0, 1.0] and imbalancedNodeCount must be non-negative.")
-    (:meaning "Temporal aggregate artifact for network balance state"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :jukyu-supply-demand/entityId)
+    (:required [:jukyu-supply-demand/entityId :jukyu-supply-demand/snapshotTimestamp :jukyu-supply-demand/balanceRatio :jukyu-supply-demand/stressLevel :jukyu-supply-demand/pregelIterations :jukyu-supply-demand/converged])
+    (:invariant "A snapshot is valid only when pregelIterations is positive and balanceRatio is non-negative.")
+    (:meaning "Point-in-time equilibrium state record"))
+
+  (class :jukyu-supply-demand/CompanyExposure
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :jukyu-supply-demand/entityId)
+    (:required [:jukyu-supply-demand/entityId :jukyu-supply-demand/companyName :jukyu-supply-demand/exposureRank :jukyu-supply-demand/exposureScore :jukyu-supply-demand/lastRankedAt :jukyu-supply-demand/isCritical])
+    (:invariant "exposureRank must be a positive integer and exposureScore must be in [0.0, 1.0].")
+    (:meaning "Ranked exposure profile for a company"))
+
+  (class :jukyu-supply-demand/StressPropagationRun
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :jukyu-supply-demand/entityId)
+    (:required [:jukyu-supply-demand/entityId :jukyu-supply-demand/startedAt :jukyu-supply-demand/completedAt :jukyu-supply-demand/shockCount :jukyu-supply-demand/maxPropagationDepth :jukyu-supply-demand/status])
+    (:invariant "A run is complete only when status is 'completed' and completedAt is set.")
+    (:meaning "Execution record of bounded Pregel stress propagation"))
 
   (class :jukyu-supply-demand/OutboxSignal
     (:extends [:kotoba/Resource])
-    (:implements [:jukyu-supply-demand/DomainGovernedArtifact])
-    (:primary-key :jukyu-supply-demand/outboxSignalId)
-    (:required [:jukyu-supply-demand/outboxSignalId :jukyu-supply-demand/targetCompany :jukyu-supply-demand/signalType :jukyu-supply-demand/payloadSizeBytes :jukyu-supply-demand/dispatchedAt :jukyu-supply-demand/isDelivered :jukyu-supply-demand/exposureId])
-    (:invariant "isDelivered can only transition from false to true, never back to false.")
-    (:meaning "Downstream notification artifact for target-company delivery"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :jukyu-supply-demand/entityId)
+    (:required [:jukyu-supply-demand/entityId :jukyu-supply-demand/targetActorId :jukyu-supply-demand/payloadDigest :jukyu-supply-demand/dispatchedAt :jukyu-supply-demand/retryCount])
+    (:invariant "An outbox signal must have egressPermitted=true and a valid payloadDigest before dispatch.")
+    (:meaning "Downstream dispatch artifact for target-company notification"))
 
-  (relation :jukyu-supply-demand/signalOriginatesFromActor
+  (relation :jukyu-supply-demand/signalFeedsSnapshot
     (:from :jukyu-supply-demand/SupplyDemandSignal)
-    (:to :jukyu-supply-demand/CompanyExposure)
-    (:foreign-key :jukyu-supply-demand/signalId))
+    (:to :jukyu-supply-demand/EquilibriumSnapshot)
+    (:foreign-key :jukyu-supply-demand/entityId))
 
-  (relation :jukyu-supply-demand/runProducesExposure
-    (:from :jukyu-supply-demand/StressPropagationRun)
-    (:to :jukyu-supply-demand/CompanyExposure)
-    (:foreign-key :jukyu-supply-demand/runId))
-
-  (relation :jukyu-supply-demand/runConsumesSignals
-    (:from :jukyu-supply-demand/StressPropagationRun)
-    (:to :jukyu-supply-demand/SupplyDemandSignal)
-    (:foreign-key :jukyu-supply-demand/runId))
-
-  (relation :jukyu-supply-demand/snapshotReflectsExposure
+  (relation :jukyu-supply-demand/snapshotDrivesPropagation
     (:from :jukyu-supply-demand/EquilibriumSnapshot)
+    (:to :jukyu-supply-demand/StressPropagationRun)
+    (:foreign-key :jukyu-supply-demand/entityId))
+
+  (relation :jukyu-supply-demand/propagationYieldsExposure
+    (:from :jukyu-supply-demand/StressPropagationRun)
     (:to :jukyu-supply-demand/CompanyExposure)
-    (:foreign-key :jukyu-supply-demand/snapshotId))
+    (:foreign-key :jukyu-supply-demand/entityId))
 
   (relation :jukyu-supply-demand/exposureTriggersOutbox
     (:from :jukyu-supply-demand/CompanyExposure)
     (:to :jukyu-supply-demand/OutboxSignal)
-    (:foreign-key :jukyu-supply-demand/exposureId))
+    (:foreign-key :jukyu-supply-demand/entityId))
+
+  (relation :jukyu-supply-demand/signalOriginatesFromActor
+    (:from :jukyu-supply-demand/SupplyDemandSignal)
+    (:to :jukyu-supply-demand/OutboxSignal)
+    (:foreign-key :jukyu-supply-demand/entityId))
+
+  (cross-relation :jukyu-supply-demand/jukyuSupplyDemandToRepositoryAnchor
+    (:from :jukyu-supply-demand/SupplyDemandSignal)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :jukyu-supply-demand/repositoryAnchorId))
+
+  (cross-relation :jukyu-supply-demand/jukyuSupplyDemandToCanonicalParent
+    (:from :jukyu-supply-demand/SupplyDemandSignal)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :jukyu-supply-demand/canonicalTargetId))
 
   (action :jukyu-supply-demand/upsert-signal
     (:target :jukyu-supply-demand/SupplyDemandSignal)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Ingest or update a normalized supply/demand signal from a domain actor into the system."))
-
-  (action :jukyu-supply-demand/run-stress-propagation
-    (:target :jukyu-supply-demand/StressPropagationRun)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Initiate a bounded Pregel stress propagation run over the current supply chain graph."))
-
-  (action :jukyu-supply-demand/rank-company-exposure
-    (:target :jukyu-supply-demand/CompanyExposure)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Recompute and rank company exposure scores based on the latest propagation results."))
+    (:meaning "Create or update a normalized supply-demand signal ingested from a domain actor."))
 
   (action :jukyu-supply-demand/capture-equilibrium-snapshot
     (:target :jukyu-supply-demand/EquilibriumSnapshot)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Record a point-in-time equilibrium snapshot of the global supply-demand network."))
+    (:meaning "Record a point-in-time equilibrium state computed by the Pregel graph engine."))
+
+  (action :jukyu-supply-demand/run-stress-propagation
+    (:target :jukyu-supply-demand/StressPropagationRun)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiate a bounded Pregel stress propagation run over the supply chain graph."))
+
+  (action :jukyu-supply-demand/rank-company-exposure
+    (:target :jukyu-supply-demand/CompanyExposure)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Compute and persist the ranked exposure profile for companies from propagation results."))
 
   (action :jukyu-supply-demand/dispatch-outbox-signal
     (:target :jukyu-supply-demand/OutboxSignal)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Write a target-company notification signal to the outbox for downstream delivery."))
+    (:meaning "Write a target-company signal to the outbox for downstream dispatch to domain actors."))
 
 )

@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SupplyDemandSignal } from './SupplyDemandSignal.js';
 import type { StressPropagationRun } from './StressPropagationRun.js';
-import type { EquilibriumSnapshot } from './EquilibriumSnapshot.js';
 import type { OutboxSignal } from './OutboxSignal.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -20,30 +18,34 @@ import type {
 
 export namespace CompanyExposure {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'companyName'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
-    | 'exposureId'
     | 'exposureRank'
+    | 'exposureScore'
     | 'governanceStatus'
-    | 'lastEvaluatedAt'
-    | 'runId'
-    | 'sectorCode'
-    | 'signalId'
-    | 'snapshotId'
-    | 'stressScore'
+    | 'isCritical'
+    | 'lastRankedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly originatingExposure: $SingleLinkAccessor<SupplyDemandSignal>;
     readonly outboxSignals: OutboxSignal.ObjectSet;
-    readonly producingRun: $SingleLinkAccessor<StressPropagationRun>;
-    readonly reflectedSnapshot: $SingleLinkAccessor<EquilibriumSnapshot>;
+    readonly sourceRun: $SingleLinkAccessor<StressPropagationRun>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -65,15 +67,15 @@ export namespace CompanyExposure {
     /**
      *   property status: active
      *
-     *   display name: 'ExecutionMode'
+     *   display name: 'EntityId'
      */
-    readonly executionMode: $PropType['string'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ExposureId'
+     *   display name: 'ExecutionMode'
      */
-    readonly exposureId: $PropType['string'];
+    readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -83,45 +85,39 @@ export namespace CompanyExposure {
     /**
      *   property status: active
      *
+     *   display name: 'ExposureScore'
+     */
+    readonly exposureScore: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastEvaluatedAt'
+     *   display name: 'IsCritical'
      */
-    readonly lastEvaluatedAt: $PropType['timestamp'] | undefined;
+    readonly isCritical: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RunId'
+     *   display name: 'LastRankedAt'
      */
-    readonly runId: $PropType['string'] | undefined;
+    readonly lastRankedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SectorCode'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly sectorCode: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SignalId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly signalId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SnapshotId'
-     */
-    readonly snapshotId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'StressScore'
-     */
-    readonly stressScore: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -155,17 +151,17 @@ export interface CompanyExposure extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'CompanyExposure';
-  primaryKeyApiName: 'exposureId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: CompanyExposure.ObjectSet;
     props: CompanyExposure.Props;
     linksType: CompanyExposure.Links;
     strictProps: CompanyExposure.StrictProps;
-    requiredProps: 'exposureId';
+    requiredProps: 'entityId';
     apiName: 'CompanyExposure';
-    description: 'A ranked exposure assessment for a company within the supply chain, derived from stress propagation results.';
-    displayName: 'Company Exposure Record';
+    description: 'Ranked exposure profile for a company derived from stress propagation results across the supply chain.';
+    displayName: 'Company Exposure';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -173,21 +169,25 @@ export interface CompanyExposure extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      originatingExposure: $ObjectMetadata.Link<SupplyDemandSignal, false>;
       outboxSignals: $ObjectMetadata.Link<OutboxSignal, true>;
-      producingRun: $ObjectMetadata.Link<StressPropagationRun, false>;
-      reflectedSnapshot: $ObjectMetadata.Link<EquilibriumSnapshot, false>;
+      sourceRun: $ObjectMetadata.Link<StressPropagationRun, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'exposureId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +209,15 @@ export interface CompanyExposure extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExecutionMode'
+       *   display name: 'EntityId'
        */
-      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ExposureId'
+       *   display name: 'ExecutionMode'
        */
-      exposureId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -227,45 +227,39 @@ export interface CompanyExposure extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'ExposureScore'
+       */
+      exposureScore: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastEvaluatedAt'
+       *   display name: 'IsCritical'
        */
-      lastEvaluatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      isCritical: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RunId'
+       *   display name: 'LastRankedAt'
        */
-      runId: $PropertyDef<'string', 'nullable', 'single'>;
+      lastRankedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SectorCode'
+       *   display name: 'OntologyVerificationState'
        */
-      sectorCode: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SignalId'
+       *   display name: 'RepositoryAnchorId'
        */
-      signalId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SnapshotId'
-       */
-      snapshotId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'StressScore'
-       */
-      stressScore: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -281,7 +275,7 @@ export interface CompanyExposure extends $ObjectTypeDefinition {
     };
     rid: 'ri.CompanyExposure';
     status: 'ACTIVE';
-    titleProperty: 'exposureId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -291,7 +285,7 @@ export const CompanyExposure = {
   type: 'object',
   apiName: 'CompanyExposure',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'exposureId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.CompanyExposure',
